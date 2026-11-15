@@ -1,4 +1,4 @@
-import {ClaimsPrincipal} from '../entities/claims/claimsPrincipal.js';
+import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
 
 /*
  * Return user info from the business data to the client

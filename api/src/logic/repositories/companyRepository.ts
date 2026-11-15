@@ -1,6 +1,6 @@
+import {JsonFileReader} from '../../utilities/jsonFileReader.js';
 import {Company} from '../entities/company.js';
 import {CompanyTransactions} from '../entities/companyTransactions.js';
-import {JsonFileReader} from '../utilities/jsonFileReader.js';
 
 /*
  * A simple repository class
