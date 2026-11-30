@@ -14,6 +14,7 @@ import {copyFiles, notifyBrowser} from './plugins.js';
 const isDevelopment = process.env.ROLLUP_WATCH === 'true';
 const outputFolder = 'dist';
 
+// dprint-ignore
 const options: RollupOptions = {
 
     input: 'src/index.ts',

@@ -1,7 +1,7 @@
 import express, {NextFunction, Request, Response} from 'express';
 import fs from 'node:fs/promises';
 import https from 'node:https';
-import {WebSocketServer, WebSocket} from 'ws';
+import {WebSocket, WebSocketServer} from 'ws';
 
 /*
  * Create the Express host and set a strict content security policy
@@ -24,7 +24,7 @@ const httpsOptions = {
 const server = https.createServer(httpsOptions, app);
 const wss = new WebSocketServer({
     server,
-    path: '/reload'
+    path: '/reload',
 });
 
 /*
@@ -103,12 +103,12 @@ function handleNotFoundPath(request: Request, response: Response) {
 
         // Serve the root level favicon.ico file
         const rootPhysicalPath = './';
-        response.sendFile('favicon.ico', {root: rootPhysicalPath});
+        response.sendFile('favicon.ico', { root: rootPhysicalPath });
 
     } else if (requestPath.startsWith(spaBasePath)) {
 
         // Within the SPA serve the default document
-        response.sendFile('index.html', {root: spaPhysicalRoot});
+        response.sendFile('index.html', { root: spaPhysicalRoot });
 
     } else {
 

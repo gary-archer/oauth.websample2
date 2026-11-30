@@ -121,11 +121,10 @@ export class ApiController {
     /*
      * Handle requests to routes that do not exist, by logging the error and returning a client response
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     public onRequestNotFound(
         request: Request,
         response: Response,
-        next: NextFunction): void {
+        _next: NextFunction): void {
 
         const clientError = ErrorFactory.fromRequestNotFound();
         ExceptionHandler.handleError(clientError, response);
@@ -139,7 +138,7 @@ export class ApiController {
         unhandledException: any,
         request: Request,
         response: Response,
-        next: NextFunction): void {
+        _next: NextFunction): void {
 
         const clientError = ExceptionHandler.handleError(unhandledException, response);
         ResponseWriter.writeErrorResponse(response, clientError, this.configuration.oauth.scope);

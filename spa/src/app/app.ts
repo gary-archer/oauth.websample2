@@ -45,9 +45,9 @@ export class App {
         try {
 
             // Start listening for hash changes
-            window.onhashchange = this.onHashChange;
-            window.onresize = this.onResize;
-            window.onstorage = this.onStorageChange;
+            window.addEventListener('hashchange', this.onHashChange);
+            window.addEventListener('resize', this.onResize);
+            window.addEventListener('storage', this.onStorageChange);
 
             // Do the initial render
             this.initialRender();

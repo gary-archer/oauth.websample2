@@ -13,7 +13,6 @@ export class ClaimsCache {
     /*
      * Create the cache at application startup
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     public constructor(configuration: OAuthConfiguration) {
 
         // Create the cache and set a default time to live in seconds
@@ -23,7 +22,7 @@ export class ClaimsCache {
         });
 
         // If required add debug output here to verify expiry occurs when expected
-        this.cache.on('expired', (key: string, value: any) => {
+        this.cache.on('expired', (key: string, _value: any) => {
             console.log(`Expired entry has been removed from the cache (hash: ${key})`);
         });
     }
