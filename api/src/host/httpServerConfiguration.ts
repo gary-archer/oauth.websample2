@@ -1,8 +1,8 @@
 import cors from 'cors';
-import {Application} from 'express';
+import type {Application} from 'express';
 import fs from 'node:fs/promises';
 import https from 'node:https';
-import {Configuration} from '../configuration/configuration.js';
+import type {Configuration} from '../configuration/configuration.js';
 import {ApiController} from '../logic/controllers/apiController.js';
 import {ApiLogger} from '../middleware/logging/apiLogger.js';
 

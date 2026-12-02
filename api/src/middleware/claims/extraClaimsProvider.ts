@@ -1,4 +1,4 @@
-import {JWTPayload} from 'jose';
+import type {JWTPayload} from 'jose';
 import {ClaimsReader} from './claimsReader.js';
 import {ExtraClaims} from './extraClaims.js';
 

@@ -1,5 +1,5 @@
 import NodeCache from 'node-cache';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {ExtraClaims} from './extraClaims.js';
 
 /*

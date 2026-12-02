@@ -1,8 +1,8 @@
 import mustache from 'mustache';
 import {ApiClient} from '../api/client/apiClient';
-import {ApiUserInfo} from '../api/entities/apiUserInfo';
+import type {ApiUserInfo} from '../api/entities/apiUserInfo';
 import {OAuthClient} from '../oauth/oauthClient';
-import {OAuthUserInfo} from '../oauth/oauthUserInfo';
+import type {OAuthUserInfo} from '../oauth/oauthUserInfo';
 import {DomUtils} from './domUtils';
 
 /*

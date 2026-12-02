@@ -1,9 +1,9 @@
 import {ErrorFactory} from '../../errors/errorFactory';
 import {UIError} from '../../errors/uiError';
 import {OAuthClient} from '../../oauth/oauthClient';
-import {ApiUserInfo} from '../entities/apiUserInfo';
-import {Company} from '../entities/company';
-import {CompanyTransactions} from '../entities/companyTransactions';
+import type {ApiUserInfo} from '../entities/apiUserInfo';
+import type {Company} from '../entities/company';
+import type {CompanyTransactions} from '../entities/companyTransactions';
 
 /*
  * Logic related to making API calls

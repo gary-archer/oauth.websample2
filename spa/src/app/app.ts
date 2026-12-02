@@ -1,5 +1,5 @@
 import {ApiClient} from '../api/client/apiClient';
-import {Configuration} from '../configuration/configuration';
+import type {Configuration} from '../configuration/configuration';
 import {ConfigurationLoader} from '../configuration/configurationLoader';
 import {ErrorConsoleReporter} from '../errors/errorConsoleReporter';
 import {OAuthClient} from '../oauth/oauthClient';

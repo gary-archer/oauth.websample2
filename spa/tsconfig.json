@@ -5,6 +5,7 @@
     "lib": ["ES2025", "DOM"],
     "module":"ES2020",
     "moduleResolution": "Bundler",
+    "verbatimModuleSyntax": true,
     "outDir": "dist",
     "sourceMap": true,
     "rootDir": "src",

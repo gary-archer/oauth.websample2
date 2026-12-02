@@ -2,9 +2,9 @@ import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
 import { ClaimsReader } from '../../middleware/claims/claimsReader.js';
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
-import {Company} from '../entities/company.js';
+import type {Company} from '../entities/company.js';
 import {CompanyRepository} from '../repositories/companyRepository.js';
-import {CompanyTransactions} from '../entities/companyTransactions.js';
+import type {CompanyTransactions} from '../entities/companyTransactions.js';
 
 /*
  * Our service layer class applies logic before returning data

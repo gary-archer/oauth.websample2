@@ -1,7 +1,7 @@
 import mustache from 'mustache';
 import {ErrorCodes} from '../errors/errorCodes';
 import {ErrorFactory} from '../errors/errorFactory';
-import {ErrorField} from '../errors/errorField';
+import type {ErrorField} from '../errors/errorField';
 import {ErrorFormatter} from '../errors/errorFormatter';
 import {UIError} from '../errors/uiError';
 import {DomUtils} from './domUtils';

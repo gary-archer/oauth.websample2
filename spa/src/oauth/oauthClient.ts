@@ -1,9 +1,9 @@
 import {InMemoryWebStorage, UserManager, WebStorageStateStore} from 'oidc-client-ts';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {ErrorCodes} from '../errors/errorCodes';
 import {ErrorFactory} from '../errors/errorFactory';
 import {HtmlStorageHelper} from '../utilities/htmlStorageHelper';
-import {OAuthUserInfo} from './oauthUserInfo';
+import type {OAuthUserInfo} from './oauthUserInfo';
 
 /*
  * The entry point for initiating login and token requests

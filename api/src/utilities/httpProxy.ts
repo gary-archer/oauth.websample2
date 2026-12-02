@@ -1,5 +1,5 @@
 import {EnvHttpProxyAgent} from 'undici';
-import {Configuration} from '../configuration/configuration.js';
+import type {Configuration} from '../configuration/configuration.js';
 
 /*
  * Manage routing outbound calls from the API via an HTTP proxy

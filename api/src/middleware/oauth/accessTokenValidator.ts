@@ -1,5 +1,5 @@
-import {JWTPayload, JWTVerifyOptions, jwtVerify} from 'jose';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import {type JWTPayload, type JWTVerifyOptions, jwtVerify} from 'jose';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {ClaimsReader} from '../claims/claimsReader.js';
 import {ClientError} from '../errors/clientError.js';
 import {ErrorCodes} from '../errors/errorCodes.js';

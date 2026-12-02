@@ -1,5 +1,5 @@
 import {createHash} from 'crypto';
-import {Request} from 'express';
+import type {Request} from 'express';
 import {ClaimsCache} from '../claims/claimsCache.js';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal.js';
 import {ExtraClaimsProvider} from '../claims/extraClaimsProvider.js';

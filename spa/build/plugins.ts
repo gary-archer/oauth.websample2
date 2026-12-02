@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import open from 'open';
-import {Plugin} from 'rolldown';
+import type {Plugin} from 'rolldown';
 
 /*
  * A simple file copy plugin

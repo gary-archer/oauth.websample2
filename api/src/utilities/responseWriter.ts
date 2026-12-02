@@ -1,4 +1,4 @@
-import {Response} from 'express';
+import type {Response} from 'express';
 import {ClientError} from '../middleware/errors/clientError.js';
 
 /*

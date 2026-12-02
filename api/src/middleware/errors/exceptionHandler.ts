@@ -1,4 +1,4 @@
-import {Response} from 'express';
+import type {Response} from 'express';
 import {LogEntry} from '../logging/logEntry.js';
 import {ClientError} from './clientError.js';
 import {ErrorFactory} from './errorFactory.js';

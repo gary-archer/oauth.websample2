@@ -1,6 +1,6 @@
-import {createRemoteJWKSet, customFetch, JWTVerifyGetKey, RemoteJWKSetOptions} from 'jose';
-import {fetch, RequestInit} from 'undici';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import {createRemoteJWKSet, customFetch, type JWTVerifyGetKey, type RemoteJWKSetOptions} from 'jose';
+import {fetch, type RequestInit} from 'undici';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {HttpProxy} from '../../utilities/httpProxy.js';
 
 /*

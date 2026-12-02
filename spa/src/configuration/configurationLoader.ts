@@ -1,4 +1,4 @@
-import {Configuration} from '../configuration/configuration';
+import type {Configuration} from '../configuration/configuration';
 import {ErrorFactory} from '../errors/errorFactory';
 
 /*

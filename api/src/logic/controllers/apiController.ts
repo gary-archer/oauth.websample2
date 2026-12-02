@@ -1,6 +1,6 @@
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import onHeaders from 'on-headers';
-import {Configuration} from '../../configuration/configuration.js';
+import type {Configuration} from '../../configuration/configuration.js';
 import {CompanyRepository} from '../../logic/repositories/companyRepository.js';
 import {CompanyService} from '../../logic/services/companyService.js';
 import {UserInfoService} from '../../logic/services/userInfoService.js';
