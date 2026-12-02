@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import open from 'open';
-import {Plugin} from 'rollup';
+import {Plugin} from 'rolldown';
 
 /*
  * A simple file copy plugin
@@ -11,7 +11,6 @@ export function copyFiles(outputDir: string, files: string[]): Plugin {
     return {
         name: 'copy-files',
         writeBundle: {
-            sequential: true,
             async handler() {
 
                 for (const file of files) {
@@ -33,7 +32,6 @@ export function notifyBrowser(): Plugin {
     const plugin: Plugin = {
         name: 'notify-browser',
         writeBundle: {
-            sequential: true,
             async handler() {
 
                 const webHostUrl = 'https://www.authsamples-dev.com';
