@@ -23,10 +23,6 @@ const rolldown = spawn(
     {
         stdio: 'inherit',
         shell: process.platform === 'win32',
-        env: {
-            ...process.env,
-            NODE_OPTIONS: '--import tsx',
-        },
     },
 );
 

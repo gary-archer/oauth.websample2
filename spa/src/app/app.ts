@@ -44,6 +44,11 @@ export class App {
 
         try {
 
+            // Support live reload during development
+            if (IS_DEBUG) {
+                await import('./livereload');
+            }
+
             // Start listening for hash changes
             window.addEventListener('hashchange', this.onHashChange);
             window.addEventListener('resize', this.onResize);
@@ -64,11 +69,6 @@ export class App {
             // Get user info from the API unless we are in the logged out view
             if (!this.router.isInLoggedOutView()) {
                 await this.runUserInfoView();
-            }
-
-            // Once the app is initialized, support live reload during development
-            if (IS_DEBUG) {
-                await import('./livereload');
             }
 
         } catch (e: any) {
