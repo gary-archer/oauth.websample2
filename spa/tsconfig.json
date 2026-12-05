@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
     "strict": true,
-    "target": "ES2020",
-    "lib": ["ES2025", "DOM"],
-    "module":"ES2020",
-    "moduleResolution": "Bundler",
+    "target": "es2020",
+    "lib": ["es2025", "DOM"],
+    "module":"esnext",
+    "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "outDir": "dist",
     "sourceMap": true,
