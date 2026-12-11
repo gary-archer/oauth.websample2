@@ -1,6 +1,5 @@
 import tailwind from '@tailwindcss/postcss';
 import cssnano from 'cssnano';
-import path from 'node:path';
 import {defineConfig, type RolldownOptions} from 'rolldown';
 import postcss from 'rollup-plugin-postcss';
 import {copyFiles, notifyBrowser} from './plugins.js';
