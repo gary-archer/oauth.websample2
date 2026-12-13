@@ -62,28 +62,16 @@ const options: RolldownOptions = {
             'spa.config.json',
         ]),
 
-        ...(isDevelopment ? [
+        postcss({
+            extract: 'app.css',
+            plugins: [
+                tailwind(),
+                ...(isDevelopment ? [] : [cssnano()]),
+            ],
+        }),
 
-            // Build development CSS, and implement live reloading
-            postcss({
-                extract: 'app.css',
-                plugins: [
-                    tailwind(),
-                ]
-            }),
-            notifyBrowser(),
-
-        ] : [
-
-            // Minify CSS and JavaScript for release builds
-            postcss({
-                extract: 'app..css',
-                plugins: [
-                    tailwind(),
-                    cssnano(),
-                ]
-            }),
-        ]),
+        // Build development CSS, and implement live reloading
+        ...(isDevelopment ? [notifyBrowser()] : []),
     ],
 };
 
