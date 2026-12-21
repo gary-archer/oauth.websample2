@@ -1,8 +1,5 @@
-import tailwind from '@tailwindcss/postcss';
-import cssnano from 'cssnano';
 import {defineConfig, type RolldownOptions} from 'rolldown';
-import postcss from 'rollup-plugin-postcss';
-import {copyFiles, notifyBrowser} from './plugins.js';
+import {buildCss, copyFiles, notifyBrowser} from './plugins.js';
 
 // Set base values and use the watch flag to distinguish between development v production builds
 const isDevelopment = process.env.ROLLDOWN_WATCH === 'true';
@@ -55,21 +52,15 @@ const options: RolldownOptions = {
 
     plugins: [
 
+        // Build CSS, and minimize it for production builds
+        buildCss(isDevelopment),
+
         // Copy these static files to the output folder when a build completes
         copyFiles(outputFolder, [
             'favicon.ico',
             'index.html',
             'spa.config.json',
         ]),
-
-        // Build CSS, and minimize it for production builds
-        postcss({
-            extract: 'app.css',
-            plugins: [
-                tailwind(),
-                ...(isDevelopment ? [] : [cssnano()]),
-            ],
-        }),
 
         // Implement live reloading
         ...(isDevelopment ? [notifyBrowser()] : []),

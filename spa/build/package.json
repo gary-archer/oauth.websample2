@@ -14,7 +14,6 @@
     "cssnano": "^10.2.0",
     "open": "^11.0.0",
     "postcss": "^8.5.35",
-    "rolldown": "^1.5.1",
-    "rollup-plugin-postcss": "^4.0.2"
+    "rolldown": "^1.5.1"
   }
 }

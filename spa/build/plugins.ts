@@ -1,7 +1,49 @@
+import tailwind from '@tailwindcss/postcss';
+import cssnano from 'cssnano';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import open from 'open';
+import postcss from 'postcss';
 import type {Plugin} from 'rolldown';
+
+/*
+ * Build CSS with Tailwind, and minimize it for production builds
+ */
+export function buildCss(isDevelopment: boolean): Plugin {
+
+    const plugins = [
+        tailwind(),
+        ...(isDevelopment ? [] : [cssnano()]),
+    ];
+
+    return {
+        name: 'build-css',
+        transform: {
+            async handler(code, id) {
+
+                if (!id.endsWith('.css')) {
+                    return null;
+                }
+
+                const result = await postcss(plugins).process(code, { from: id });
+                for (const message of result.messages) {
+
+                    if (message.type === 'dependency' && message.file) {
+                        this.addWatchFile(message.file);
+                    }
+                }
+
+                this.emitFile({
+                    type: 'asset',
+                    fileName: 'app.css',
+                    source: result.css,
+                });
+
+                return 'export {}';
+            },
+        },
+    };
+}
 
 /*
  * A simple file copy plugin
