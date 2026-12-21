@@ -62,6 +62,7 @@ const options: RolldownOptions = {
             'spa.config.json',
         ]),
 
+        // Build CSS, and minimize it for production builds
         postcss({
             extract: 'app.css',
             plugins: [
@@ -70,7 +71,7 @@ const options: RolldownOptions = {
             ],
         }),
 
-        // Build development CSS, and implement live reloading
+        // Implement live reloading
         ...(isDevelopment ? [notifyBrowser()] : []),
     ],
 };
