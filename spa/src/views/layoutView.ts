@@ -6,6 +6,6 @@ import {DomUtils} from './domUtils';
 export class LayoutView {
 
     public load(): void {
-        DomUtils.createDiv('#root', 'container', 'sm:px-8 md:px-16 lg:px-24 py-2');
+        DomUtils.createDiv('#root', 'container', 'max-w-screen-2xl mx-auto sm:px-8 md:px-16 lg:px-24 py-2');
     }
 }

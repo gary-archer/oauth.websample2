@@ -19,11 +19,11 @@
   },
   "devDependencies": {
     "@types/mustache": "^4.2.5",
-    "dprint": "^0.65.0",
-    "oxlint": "^1.96.0",
+    "dprint": "0.66.3",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
     "dprint": true,

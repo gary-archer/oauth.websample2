@@ -16,20 +16,20 @@
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.3.0",
-    "jose": "^6.2.17",
+    "jose": "^6.3.1",
     "node-cache": "^5.1.2",
     "on-headers": "^1.0.2",
-    "undici": "^8.12.4",
+    "undici": "^8.14.1",
     "winston": "^3.19.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
-    "dprint": "^0.65.0",
-    "oxlint": "^1.96.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "dprint": "0.66.3",
+    "oxlint": "^1.98.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
     "dprint": true,
