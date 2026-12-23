@@ -34,21 +34,21 @@ export class HttpServerConfiguration {
             origin: this.configuration.api.trustedOrigins,
             maxAge: 86400,
         };
-        this.express.use('/api/*_', cors(corsOptions));
-        this.express.use('/api/*_', this.apiController.onWriteHeaders);
+        this.express.use('/*_', cors(corsOptions));
+        this.express.use('/*_', this.apiController.onWriteHeaders);
 
         // Add cross cutting concerns
-        this.express.use('/api/*_', this.apiLogger.logRequest);
-        this.express.use('/api/*_', this.apiController.authorizationHandler);
+        this.express.use('/*_', this.apiLogger.logRequest);
+        this.express.use('/*_', this.apiController.authorizationHandler);
 
         // API routes containing business logic
-        this.express.get('/api/userinfo', this.apiController.getUserInfo);
-        this.express.get('/api/companies', this.apiController.getCompanyList);
-        this.express.get('/api/companies/:id/transactions', this.apiController.getCompanyTransactions);
+        this.express.get('/userinfo', this.apiController.getUserInfo);
+        this.express.get('/companies', this.apiController.getCompanyList);
+        this.express.get('/companies/:id/transactions', this.apiController.getCompanyTransactions);
 
         // Handle errors after routes are defined
-        this.express.use('/api/*_', this.apiController.onRequestNotFound);
-        this.express.use('/api/*_', this.apiController.onException);
+        this.express.use('/*_', this.apiController.onRequestNotFound);
+        this.express.use('/*_', this.apiController.onException);
     }
 
     /*
