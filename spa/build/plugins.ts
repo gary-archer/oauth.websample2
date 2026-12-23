@@ -86,7 +86,7 @@ export function notifyBrowser(): Plugin {
                 if (!isOpen) {
 
                     isOpen = true;
-                    open(`${webHostUrl}/spa/`);
+                    open(webHostUrl);
 
                 } else {
 

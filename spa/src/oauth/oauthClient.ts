@@ -176,7 +176,7 @@ export class OAuthClient {
                     } finally {
 
                         // Always replace the browser location, to remove OAuth details from back navigation
-                        history.replaceState({}, document.title, redirectLocation);
+                        history.replaceState({}, document.title, `/${redirectLocation}`);
                     }
                 }
             }

@@ -44,7 +44,7 @@ app.get('/reload', (_request: Request, response: Response) => {
 /*
  * Serve the static content
  */
-const spaBasePath = '/spa/';
+const spaBasePath = '/';
 const spaPhysicalRoot = 'dist';
 app.use(spaBasePath, express.static(spaPhysicalRoot));
 app.get('*_', handleNotFoundPath);
