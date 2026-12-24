@@ -1,11 +1,10 @@
 import NodeCache from 'node-cache';
-import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
-import {ExtraClaims} from './extraClaims.js';
+import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 
 /*
- * A simple in memory claims cache for our API
+ * An in memory cache for extra authorization values from secondary user records
  */
-export class ClaimsCache {
+export class AuthorizationCache {
 
     private readonly cache: NodeCache;
     private readonly defaultTimeToLiveSeconds: number;
@@ -13,10 +12,10 @@ export class ClaimsCache {
     /*
      * Create the cache at application startup
      */
-    public constructor(configuration: OAuthConfiguration) {
+    public constructor() {
 
-        // Create the cache and set a default time to live in seconds
-        this.defaultTimeToLiveSeconds = configuration.claimsCacheTimeToLiveMinutes * 60;
+        // Create the cache and set a default time to live of 15 minutes
+        this.defaultTimeToLiveSeconds = 15 * 60;
         this.cache = new NodeCache({
             stdTTL: this.defaultTimeToLiveSeconds,
         });
@@ -30,10 +29,10 @@ export class ClaimsCache {
     /*
      * Get claims from the cache or return null if not found
      */
-    public getExtraUserClaims(accessTokenHash: string): ExtraClaims | null {
+    public getExtraUserClaims(accessTokenHash: string): ExtraAuthorizationData | null {
 
         // Get the token hash and see if it exists in the cache
-        const claims = this.cache.get<ExtraClaims>(accessTokenHash);
+        const claims = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
         if (!claims) {
             return null;
         }
@@ -46,7 +45,7 @@ export class ClaimsCache {
     /*
      * Add claims to the cache until the token's time to live
      */
-    public setExtraUserClaims(accessTokenHash: string, claims: ExtraClaims, expiry: number): void {
+    public setExtraUserClaims(accessTokenHash: string, claims: ExtraAuthorizationData, expiry: number): void {
 
         // Use the exp field returned from the token to work out the expiry time
         const epochSeconds = Math.floor((new Date() as any) / 1000);

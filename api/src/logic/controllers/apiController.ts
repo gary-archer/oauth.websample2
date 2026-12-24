@@ -4,9 +4,9 @@ import type {Configuration} from '../../configuration/configuration.js';
 import {CompanyRepository} from '../../logic/repositories/companyRepository.js';
 import {CompanyService} from '../../logic/services/companyService.js';
 import {UserInfoService} from '../../logic/services/userInfoService.js';
-import {ClaimsCache} from '../../middleware/claims/claimsCache.js';
+import {AuthorizationCache} from '../../middleware/claims/authorizationCache.js';
 import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
-import {ExtraClaimsProvider} from '../../middleware/claims/extraClaimsProvider.js';
+import {ExtraAuthorizationDataProvider} from '../../middleware/claims/extraAuthorizationDataProvider.js'
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
 import {ErrorFactory} from '../../middleware/errors/errorFactory.js';
@@ -25,7 +25,7 @@ export class ApiController {
 
     private readonly configuration: Configuration;
     private readonly jwksRetriever: JwksRetriever;
-    private readonly claimsCache: ClaimsCache;
+    private readonly authorizationCache: AuthorizationCache;
     private readonly httpProxy: HttpProxy;
 
     public constructor(configuration: Configuration) {
@@ -33,7 +33,7 @@ export class ApiController {
         this.configuration = configuration;
         this.httpProxy = new HttpProxy(this.configuration);
         this.jwksRetriever = new JwksRetriever(this.configuration.oauth, this.httpProxy);
-        this.claimsCache = new ClaimsCache(this.configuration.oauth);
+        this.authorizationCache = new AuthorizationCache();
         this.setupCallbacks();
     }
 
@@ -44,8 +44,8 @@ export class ApiController {
 
         // Wire up authorization related dependencies on every API request
         const accessTokenValidator = new AccessTokenValidator(this.configuration.oauth, this.jwksRetriever);
-        const extraClaimsProvider = new ExtraClaimsProvider();
-        const filter = new OAuthFilter(this.claimsCache, accessTokenValidator, extraClaimsProvider);
+        const authorizationDataProvider = new ExtraAuthorizationDataProvider();
+        const filter = new OAuthFilter(this.authorizationCache, accessTokenValidator, authorizationDataProvider);
 
         // Call the filter to do the work
         const claims = await filter.authorizeRequestAndGetClaims(request);

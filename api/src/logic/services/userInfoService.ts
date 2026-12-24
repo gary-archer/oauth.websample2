@@ -15,8 +15,8 @@ export class UserInfoService {
     public getUserInfo(): any {
 
         return {
-            title: this.claims.getExtra().title,
-            regions: this.claims.getExtra().regions,
+            title: this.claims.getExtraData().title,
+            regions: this.claims.getExtraData().regions,
         };
     }
 }
