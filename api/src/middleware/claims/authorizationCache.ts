@@ -32,20 +32,20 @@ export class AuthorizationCache {
     public getUserAttributes(accessTokenHash: string): ExtraAuthorizationData | null {
 
         // Get the token hash and see if it exists in the cache
-        const claims = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
-        if (!claims) {
+        const data = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
+        if (!data) {
             return null;
         }
 
-        // Otherwise return cached claims
+        // Otherwise return cached values
         console.debug(`Found existing entry in cache (hash: ${accessTokenHash})`);
-        return claims;
+        return data;
     }
 
     /*
-     * Add claims to the cache until the token's time to live
+     * Add values to the cache until the token's time to live
      */
-    public setUserAttributes(accessTokenHash: string, claims: ExtraAuthorizationData, expiry: number): void {
+    public setUserAttributes(accessTokenHash: string, data: ExtraAuthorizationData, expiry: number): void {
 
         // Use the exp field returned from the token to work out the expiry time
         const epochSeconds = Math.floor((new Date() as any) / 1000);
@@ -59,7 +59,7 @@ export class AuthorizationCache {
 
             // Cache the token until the above time
             console.debug(`Adding entry to cache for ${secondsToCache} seconds (hash: ${accessTokenHash})`);
-            this.cache.set(accessTokenHash, claims, secondsToCache);
+            this.cache.set(accessTokenHash, data, secondsToCache);
         }
     }
 }
