@@ -60,7 +60,7 @@ server.listen(port, () => {
 /*
  * Use a strong content security policy for development
  */
-function setSecurityHeaders(request: Request, response: Response, next: NextFunction): any {
+function setSecurityHeaders(_request: Request, response: Response, next: NextFunction): any {
 
     const authorizationServerHost = 'https://login.authsamples.com';
     const metadataHost = 'https://cognito-idp.eu-west-2.amazonaws.com';

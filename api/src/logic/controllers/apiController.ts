@@ -57,7 +57,7 @@ export class ApiController {
     /*
      * Return the user info claims from authorization
      */
-    public async getUserInfo(request: Request, response: Response): Promise<void> {
+    public async getUserInfo(_request: Request, response: Response): Promise<void> {
 
         // Create a user service and ask it for the user info
         const claims = this.getClaims(response);
@@ -68,7 +68,7 @@ export class ApiController {
     /*
      * Return a list of companies
      */
-    public async getCompanyList(request: Request, response: Response): Promise<void> {
+    public async getCompanyList(_request: Request, response: Response): Promise<void> {
 
         // Create the service instance and its dependencies on every API request
         const claims = this.getClaims(response);
@@ -108,10 +108,7 @@ export class ApiController {
     /*
      * Handle requests to routes that do not exist, by logging the error and returning a client response
      */
-    public onRequestNotFound(
-        request: Request,
-        response: Response,
-        _next: NextFunction): void {
+    public onRequestNotFound(_request: Request, response: Response, _next: NextFunction): void {
 
         const clientError = ErrorFactory.fromRequestNotFound();
         ExceptionHandler.handleError(clientError, response);
@@ -123,7 +120,7 @@ export class ApiController {
      */
     public onException(
         unhandledException: any,
-        request: Request,
+        _request: Request,
         response: Response,
         _next: NextFunction): void {
 
