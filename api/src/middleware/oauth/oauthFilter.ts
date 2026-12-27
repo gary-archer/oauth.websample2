@@ -42,17 +42,17 @@ export class OAuthFilter {
 
         // Look up cached authorization values
         const accessTokenHash = createHash('sha256').update(accessToken).digest('hex');
-        let authorizationData = this.cache.getExtraUserClaims(accessTokenHash);
-        if (authorizationData) {
-            return new ClaimsPrincipal(tokenClaims, authorizationData);
+        let extraData = this.cache.getUserAttributes(accessTokenHash);
+        if (extraData) {
+            return new ClaimsPrincipal(tokenClaims, extraData);
         }
 
         // On the first request with a particular access token, look up extra authorization values
-        authorizationData = await this.authorizationDataProvider.collect(tokenClaims);
-        this.cache.setExtraUserClaims(accessTokenHash, authorizationData, tokenClaims.exp || 0);
+        extraData = await this.authorizationDataProvider.get(tokenClaims);
+        this.cache.setUserAttributes(accessTokenHash, extraData, tokenClaims.exp || 0);
 
         // Return a useful claims principal for the API's authorization logic
-        return new ClaimsPrincipal(tokenClaims, authorizationData);
+        return new ClaimsPrincipal(tokenClaims, extraData);
     }
 
     /*

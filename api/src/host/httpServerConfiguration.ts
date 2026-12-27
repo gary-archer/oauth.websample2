@@ -29,13 +29,16 @@ export class HttpServerConfiguration {
      */
     public async initializeApi(): Promise<void> {
 
+        // Disable API response caching headers
+        this.express.set('etag', false);
+
         // Grant API access to the web origin
         const corsOptions = {
             origin: this.configuration.api.trustedOrigins,
             maxAge: 86400,
         };
         this.express.use('/*_', cors(corsOptions));
-        this.express.use('/*_', this.apiController.onWriteHeaders);
+        
 
         // Add cross cutting concerns
         this.express.use('/*_', this.apiLogger.logRequest);

@@ -11,9 +11,8 @@ export class ExtraAuthorizationDataProvider {
      * Given a manager ID, look up extra values from the API's secondary user record
      * This is a mock implementation, whereas a real API would use a database
      */
-    public async collect(jwtClaims: JWTPayload): Promise<ExtraAuthorizationData> {
+    public async get(jwtClaims: JWTPayload): Promise<ExtraAuthorizationData> {
 
-        
         const managerId = ClaimsReader.getStringClaim(jwtClaims, 'manager_id');
         if (managerId === '20116') {
 
