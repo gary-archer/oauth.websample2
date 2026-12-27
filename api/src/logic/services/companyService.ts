@@ -48,7 +48,7 @@ export class CompanyService {
     }
 
     /*
-     * A simple example of applying domain specific claims
+     * A simple example of applying both token and extra authorization values
      */
     private isUserAuthorizedForCompany(company: Company): boolean {
 

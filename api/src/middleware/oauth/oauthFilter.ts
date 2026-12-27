@@ -27,7 +27,7 @@ export class OAuthFilter {
     }
 
     /*
-     * Authorize a request and set up the claims principal, including domain specific claims
+     * Authorize a request and set up the claims principal, including extra authorization values
      */
     public async authorizeRequestAndGetClaims(request: Request): Promise<ClaimsPrincipal> {
 

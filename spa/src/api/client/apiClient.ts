@@ -40,7 +40,7 @@ export class ApiClient {
     }
 
     /*
-     * The front end gets domain specific user info from its API
+     * The front end gets extra user info from its API
      */
     public async getUserInfo(): Promise<ApiUserInfo> {
 
