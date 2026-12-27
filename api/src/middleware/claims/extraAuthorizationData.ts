@@ -14,9 +14,9 @@ export class ExtraAuthorizationData {
 
     public static create(title: string, regions: string[]): ExtraAuthorizationData {
 
-        const values = new ExtraAuthorizationData();
-        values.title = title;
-        values.regions = regions;
-        return values;
+        const data = new ExtraAuthorizationData();
+        data.title = title;
+        data.regions = regions;
+        return data;
     }
 }

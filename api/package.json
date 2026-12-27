@@ -11,7 +11,7 @@
   "scripts": {
     "lint": "oxlint . && dprint check **/*.ts",
     "start": "tsx watch src/host/app.ts",
-    "buildRelease": "tsc --sourceMap false"
+    "build": "tsc --sourceMap false"
   },
   "dependencies": {
     "cors": "^2.8.6",

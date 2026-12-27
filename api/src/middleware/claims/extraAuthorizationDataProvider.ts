@@ -16,12 +16,12 @@ export class ExtraAuthorizationDataProvider {
         const managerId = ClaimsReader.getStringClaim(jwtClaims, 'manager_id');
         if (managerId === '20116') {
 
-            // These claims are used for the guestadmin@example.com user account
+            // These values are used for the guestadmin@example.com user account
             return ExtraAuthorizationData.create('Global Manager', ['Europe', 'USA', 'Asia']);
 
         } else {
 
-            // These claims are used for the guestuser@example.com user account
+            // These values are used for the guestuser@example.com user account
             return ExtraAuthorizationData.create('Regional Manager', ['USA']);
 
         }
