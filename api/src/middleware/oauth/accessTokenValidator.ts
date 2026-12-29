@@ -27,12 +27,8 @@ export class AccessTokenValidator {
         const options = {
             algorithms: [this.configuration.algorithm],
             issuer: this.configuration.issuer,
+            audience: this.configuration.audience,
         } as JWTVerifyOptions;
-
-        // AWS Cognito does not include an audience claim in access tokens
-        if (this.configuration.audience) {
-            options.audience = this.configuration.audience;
-        }
 
         // Validate the token and get its claims
         let claims: JWTPayload;
