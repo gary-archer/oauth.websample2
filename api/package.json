@@ -14,7 +14,6 @@
     "build": "tsc --sourceMap false"
   },
   "dependencies": {
-    "cors": "^2.8.6",
     "express": "^5.3.0",
     "jose": "^6.3.1",
     "node-cache": "^5.1.2",
@@ -22,7 +21,6 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "dprint": "0.66.3",

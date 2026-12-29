@@ -1,7 +1,4 @@
-import cors from 'cors';
 import type {Application} from 'express';
-import fs from 'node:fs/promises';
-import https from 'node:https';
 import type {Configuration} from '../configuration/configuration.js';
 import {ApiController} from '../logic/controllers/apiController.js';
 import {ApiLogger} from '../middleware/logging/apiLogger.js';
@@ -32,14 +29,6 @@ export class HttpServerConfiguration {
         // Disable API response caching headers
         this.express.set('etag', false);
 
-        // Grant API access to the web origin
-        const corsOptions = {
-            origin: this.configuration.api.trustedOrigins,
-            maxAge: 86400,
-        };
-        this.express.use('/*_', cors(corsOptions));
-        
-
         // Add cross cutting concerns
         this.express.use('/*_', this.apiLogger.logRequest);
         this.express.use('/*_', this.apiController.authorizationHandler);
@@ -60,27 +49,8 @@ export class HttpServerConfiguration {
     public async startListening(): Promise<void> {
 
         const port = this.configuration.api.port;
-        if (this.configuration.api.sslCertificateFileName && this.configuration.api.sslCertificatePassword) {
-
-            // Load the certificate file from disk
-            const pfxFile = await fs.readFile(this.configuration.api.sslCertificateFileName);
-            const sslOptions = {
-                pfx: pfxFile,
-                passphrase: this.configuration.api.sslCertificatePassword,
-            };
-
-            // Start listening on HTTPS
-            const httpsServer = https.createServer(sslOptions, this.express);
-            httpsServer.listen(port, () => {
-                console.log(`API is listening on HTTPS port ${port}`);
-            });
-
-        } else {
-
-            // Otherwise listen over HTTP
-            this.express.listen(port, () => {
-                console.log(`API is listening on HTTP port ${port}`);
-            });
-        }
+        this.express.listen(port, () => {
+            console.log(`API is listening on HTTP port ${port}`);
+        });
     }
 }

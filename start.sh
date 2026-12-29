@@ -33,6 +33,14 @@ if [ $? -ne 0 ]; then
 fi
 
 #
+# Run the API gateway first, which enables HTTPS API URLs that the SPA calls
+#
+./gateway/start.sh
+if [ $? -ne 0 ]; then
+  exit 1
+fi
+
+#
 # Run the SPA and API
 #
 if [ "$PLATFORM" == 'MACOS' ]; then

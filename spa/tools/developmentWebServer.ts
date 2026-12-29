@@ -64,7 +64,7 @@ function setSecurityHeaders(_request: Request, response: Response, next: NextFun
 
     const authorizationServerHost = 'https://login.authsamples.com';
     const metadataHost = 'https://cognito-idp.eu-west-2.amazonaws.com';
-    const apiHost = 'https://api.authsamples-dev.com:446';
+    const apiHost = 'https://api.authsamples-dev.com:444';
 
     const trustedHosts = [
         authorizationServerHost,

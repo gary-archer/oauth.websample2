@@ -1,0 +1,16 @@
+apisix:
+  node_listen: []
+  ssl:
+    enable: true
+    listen:
+      - port: 8444
+
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml
+
+nginx_config:
+  envs:
+    - SERVER_CERT
+    - SERVER_KEY

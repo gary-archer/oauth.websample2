@@ -7,6 +7,7 @@ export interface OAuthConfiguration {
     clientId: string;
     redirectUri: string;
     postLogoutRedirectUri: string;
+    resource: string;
     scope: string;
     customLogoutEndpoint: string;
 }

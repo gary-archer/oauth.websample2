@@ -25,6 +25,7 @@ export class OAuthClient {
             // Core OAuth settings for our app
             client_id: configuration.clientId,
             redirect_uri: configuration.redirectUri,
+            resource: configuration.resource,
             scope: configuration.scope,
 
             // Use the Authorization Code Flow (PKCE)
