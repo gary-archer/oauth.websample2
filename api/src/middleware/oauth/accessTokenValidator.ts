@@ -55,7 +55,7 @@ export class AccessTokenValidator {
 
         // The sample API requires the same scope for all endpoints, and it is enforced here
         const scopes = ClaimsReader.getStringClaim(claims, 'scope').split(' ');
-        if (scopes.indexOf(this.configuration.scope) === -1) {
+        if (!scopes.includes(this.configuration.scope)) {
 
             throw new ClientError(
                 403,
