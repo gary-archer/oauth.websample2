@@ -5,11 +5,10 @@
         "proxyUrl": "http://127.0.0.1:8888"
     },
     "oauth": {
-        "jwksEndpoint":     "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9/.well-known/jwks.json",
-        "userInfoEndpoint": "https://login.authsamples.com/oauth2/userInfo",
-        "issuer":           "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9",
-        "audience":         "https://api.authsamples.com",
-        "algorithm":        "RS256",
-        "scope":            "https://api.authsamples.com/investments"
+        "jwksEndpoint": "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9/.well-known/jwks.json",
+        "issuer":       "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9",
+        "audience":     "https://api.authsamples.com",
+        "algorithm":    "RS256",
+        "scope":        "https://api.authsamples.com/investments"
     }
 }

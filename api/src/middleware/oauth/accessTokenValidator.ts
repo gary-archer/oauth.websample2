@@ -54,7 +54,6 @@ export class AccessTokenValidator {
         }
 
         // The sample API requires the same scope for all endpoints, and it is enforced here
-        // In AWS this is a URL value of the form https://api.authsamples.com/investments
         const scopes = ClaimsReader.getStringClaim(claims, 'scope').split(' ');
         if (scopes.indexOf(this.configuration.scope) === -1) {
 
