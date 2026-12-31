@@ -1,4 +1,4 @@
-import {InMemoryWebStorage, UserManager, WebStorageStateStore} from 'oidc-client-ts';
+import {InMemoryWebStorage, UserManager, WebStorageStateStore, type UserManagerSettings} from 'oidc-client-ts';
 import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {ErrorCodes} from '../errors/errorCodes';
 import {ErrorFactory} from '../errors/errorFactory';
@@ -17,7 +17,7 @@ export class OAuthClient {
 
         // Create OIDC settings from our application configuration
         this.configuration = configuration;
-        const settings = {
+        const settings: UserManagerSettings = {
 
             // The OpenID Connect base URL
             authority: configuration.authority,
@@ -25,7 +25,6 @@ export class OAuthClient {
             // Core OAuth settings for our app
             client_id: configuration.clientId,
             redirect_uri: configuration.redirectUri,
-            resource: configuration.resource,
             scope: configuration.scope,
 
             // Use the Authorization Code Flow (PKCE)
@@ -47,6 +46,15 @@ export class OAuthClient {
             // Indicate the logout return path and listen for logout events from other browser tabs
             post_logout_redirect_uri: configuration.postLogoutRedirectUri,
         };
+
+        // Some authorization servers require the resource parameter to get the right access token audience
+        if (this.configuration.resource) {
+
+            settings.resource = this.configuration.resource;
+            settings.extraTokenParams = {
+                resource: this.configuration.resource,
+            };
+        }
 
         // Create the user manager
         this.userManager = new UserManager(settings);
