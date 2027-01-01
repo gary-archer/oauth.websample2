@@ -79,10 +79,10 @@ You can then test all lifecycle operations, including token refresh, multi tab b
 
 ## Programming Languages
 
-* The SPA and its views use vanilla TypeScript.
-* The API uses Node.js and TypeScript.
+- The SPA and its views use vanilla TypeScript.
+- The API uses Node.js and TypeScript.
 
 ## Further Information
 
-* The [Updated SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/improved-spa-code-sample-overview.mdx) post explains the updated behaviors.
+- The [Updated SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/improved-spa-code-sample-overview.mdx) post explains the updated behaviors.
 - The [Final React SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
