@@ -7,7 +7,7 @@
 
 ## Overview
 
-An OAuth code sample to extend the [initial code sample](https://github.com/gary-archer/oauth.websample1) with the following behaviors:
+An OAuth code sample to extend the [Initial SPA](https://github.com/gary-archer/oauth.websample1) with the following behaviors:
 
 - The SPA uses the code flow with a complete application lifecycle.
 - The API combines claims-based authorization with finer-grained business permissions.
@@ -22,7 +22,7 @@ The SPA is a simple UI with some basic navigation between views, to render ficti
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The SPA and API use [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.  
+The SPA and API use [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx) on a local computer.  
 
 ### Prerequisites
 
@@ -77,25 +77,12 @@ The system browser runs and you can sign in with my AWS test credentials:
 
 You can then test all lifecycle operations, including token refresh, multi tab browsing and logout.
 
-## Further Information
-
-* See the [Updated SPA and API Code Sample](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/improved-spa-code-sample-overview.mdx) blog post a walkthrough and the key technical points.
-
 ## Programming Languages
 
-* The SPA and its views use plain TypeScript code.
+* The SPA and its views use vanilla TypeScript.
 * The API uses Node.js and TypeScript.
 
-## Infrastructure
+## Further Information
 
-* Express is used as the HTTP server for the secured API and to serve the SPA's static content.
-* Apache APISIX exposes the API at an HTTPS URL during development.
-* The SPA uses the [oidc-client-ts](https://github.com/authts/oidc-client-ts) library to implement OAuth and OpenID Connect.
-* The API uses the [jose](https://github.com/panva/jose) library to validate JWT access tokens.
-* AWS Cognito is the default authorization server for the SPA and API.
-
-## Limitations
-
-- The SPA uses tokens in the browser, which is against 2021 security best practices.
-- The SPA uses the original iframe-based silent token renewal which has some usability problems.
-- The [Final SPA Code Sample](https://github.com/gary-archer/oauth.websample.final) solves these problems.
+* The [Updated SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/improved-spa-code-sample-overview.mdx) post explains the updated behaviors.
+- The [Final SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
