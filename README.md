@@ -77,6 +77,14 @@ The system browser runs and you can sign in with my AWS test credentials:
 
 You can then test all lifecycle operations, including token refresh, multi tab browsing and logout.
 
+### Free Resources
+
+Run the following script to free resources after testing:
+
+```bash
+./teardown.sh
+```
+
 ## Programming Languages
 
 - The SPA and its views use vanilla TypeScript.
