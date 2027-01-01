@@ -265,7 +265,7 @@ export class OAuthClient {
         if (user) {
 
             // Add a character to the signature to make it fail validation
-            user.access_token = `${user.access_token}x`;
+            user.access_token = `x${user.access_token}`;
             this.userManager.storeUser(user);
         }
     }
